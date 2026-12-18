@@ -1,4 +1,4 @@
-# AI-Powered Employee Feedback and Attrition Risk Assessment System
+# AI-ENABLED WORKFORCE SENTIMENT ANALYSIS FOR EARLY ATTRITION RISK ASSESSMENT
 
 An intelligent, modular Streamlit-based workforce analytics application designed to analyze employee feedback, understand workplace sentiment, and evaluate historical employee attrition patterns using machine learning.
 
