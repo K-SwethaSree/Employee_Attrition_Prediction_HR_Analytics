@@ -1,100 +1,243 @@
-# AI Employee Feedback & Attrition Risk Assessment System
+# AI-Powered Employee Feedback and Attrition Risk Assessment System
 
-A premium, modular Streamlit-based web application providing organization-wide telemetry on workplace culture, sentiment trends, and predictive employee attrition risk indices.
+An intelligent, modular Streamlit-based workforce analytics application designed to analyze employee feedback, understand workplace sentiment, and evaluate historical employee attrition patterns using machine learning.
+
+The system combines text-based sentiment analysis, historical HR data analysis, explainable machine learning, and role-based dashboards to support data-driven workforce insights.
+
+## 🚀 Key Features
+
+### 1. Organization Overview Dashboard (`app.py`)
+- Provides an overview of submitted employee feedback.
+- Displays feedback statistics and sentiment summaries.
+- Presents department-level satisfaction insights.
+- Offers a centralized entry point to the application's modules.
+
+### 2. Employee Feedback Analytics (`pages/1_📊_Feedback_Analytics.py`)
+- Analyzes written employee comments using lexicon-based sentiment analysis.
+- Identifies positive and negative expressions.
+- Extracts frequently occurring keywords and feedback themes.
+- Provides department-wise and sentiment-based filtering.
+- Supports detailed feedback review for authorized HR users.
+
+### 3. Historical Attrition Analysis (`pages/2_🔮_Attrition_Risk.py`)
+- Evaluates employee attrition patterns using historical HR data.
+- Compares Logistic Regression, Decision Tree, Random Forest, and Support Vector Machine algorithms.
+- Displays classification performance metrics, including accuracy, precision, recall, F1-score, and ROC-AUC.
+- Presents historical attrition risk assessment results.
+- Integrates SHAP-based explainability to examine model feature contributions.
+
+### 4. Employee Survey Submission (`pages/3_📝_Survey_Submission.py`)
+- Provides an interactive employee feedback submission form.
+- Supports both identified and anonymous feedback submissions.
+- Collects satisfaction scores, department information, work-related details, and written comments.
+- Stores submitted responses for subsequent feedback analysis.
+
+### 5. System Settings (`pages/4_⚙️_Settings.py`)
+- Provides application diagnostics and data-management utilities.
+- Supports feedback data inspection and recovery operations.
+- Includes system-level configuration and maintenance functionality.
+
+### 6. Role-Based Access Control
+- Implements username and password-based authentication.
+- Uses password hashing for credential verification.
+- Provides separate access for HR and CEO roles.
+- HR users can access detailed feedback analytics and historical attrition evaluation.
+- CEO users can view organization-level aggregated information.
+- Restricts access to protected dashboard pages according to user roles.
 
 ---
 
-## 🛰️ Key Features
+## 🧠 Machine Learning and Analytical Techniques
 
-1. **Organization Health Dashboard (`app.py`)**: Real-time summary metrics (Active interventions count, positive sentiment ratio, job satisfaction indices) and dynamic Plotly layouts.
-2. **Textual Sentiment Analytics (`pages/1_📊_Feedback_Analytics.py`)**: Natural Language theme matching, keyword extraction, and filterable sentiment reviews by department or category.
-3. **Attrition Predictor & Diagnostics (`pages/2_🔮_Attrition_Risk.py`)**: Weighted risk scoring (0-100%) highlighting critical risk flags, risk heatmaps, registry files, and automated manager intervention roadmaps.
-4. **Survey Submission Portal (`pages/3_📝_Survey_Submission.py`)**: Form to dynamically submit telemetry and write to the feedback database with automatic recalculations.
-5. **System Settings (`pages/4_⚙️_Settings.py`)**: Model weight customization parameters, LLM API keys toggles, and database recovery tools.
-
----
+| Component | Techniques |
+|---|---|
+| Sentiment Analysis | Lexicon-based sentiment scoring and keyword extraction |
+| Attrition Classification | Logistic Regression |
+| Attrition Classification | Decision Tree |
+| Attrition Classification | Random Forest |
+| Attrition Classification | Support Vector Machine (SVM) |
+| Feature Engineering | Promotion Stagnation Ratio and Satisfaction-Tenure Interaction |
+| Explainable AI | SHAP (SHapley Additive exPlanations) |
+| Data Preprocessing | Missing-value handling, scaling, and categorical encoding |
+| Model Evaluation | Stratified train-test split and cross-validation |
 
 ## 📂 Project Structure
 
-```
+```text
 EmployeeFeedbackAI/
-├── .gitignore                  # Git tracking exclusion list
-├── README.md                   # System documentation & usage instructions
-├── requirements.txt            # Python dependencies lists
-├── app.py                      # Landing dashboard entrypoint
+│
+├── .gitignore
+├── README.md
+├── requirements.txt
+├── app.py
+│
+├── .streamlit/
+│   └── secrets.toml
+│
 ├── assets/
-│   └── custom.css              # Custom styling (glassmorphism, badge UI)
+│   └── custom.css
+│
 ├── data/
-│   ├── feedback.csv            # Running feedback database (auto-initialized)
-│   └── feedback_template.csv   # Master bootstrap dataset
-├── pages/                      # Streamlit Multi-page App
+│   ├── raw/
+│   │   └── WA_Fn-UseC_-HR-Employee-Attrition.csv
+│   ├── feedback.csv
+│   └── feedback_template.csv
+│
+├── models/
+│   ├── calibrated_svm.joblib
+│   ├── logistic_regression.joblib
+│   ├── decision_tree.joblib
+│   ├── random_forest.joblib
+│   └── svm.joblib
+│
+├── reports/
+│   ├── optimization_comparison.csv
+│   ├── threshold_comparison.csv
+│   └── shap/
+│       ├── shap_grouped_feature_importance.csv
+│       ├── shap_feature_importance.csv
+│       ├── shap_bar.png
+│       └── shap_beeswarm.png
+│
+├── pages/
 │   ├── 1_📊_Feedback_Analytics.py
 │   ├── 2_🔮_Attrition_Risk.py
 │   ├── 3_📝_Survey_Submission.py
-│   └── 4_⚙️_Settings.py
-└── src/                        # Python helper modules
+│   ├── 4_⚙️_Settings.py
+│   └── 5_🏢_CEO_Dashboard.py
+│
+├── scripts/
+│   └── create_account_hash.py
+│
+└── src/
     ├── __init__.py
-    ├── components.py           # Shared UI cards, headers, and footer components
-    ├── data_loader.py          # Data read, write, and template copy routines
-    ├── model_predictor.py      # Statistical logic assessing attrition metrics
-    └── sentiment_analyzer.py   # Natural language rules categorizing text comments
+    ├── components.py
+    ├── data_loader.py
+    ├── sentiment_analyzer.py
+    ├── model_predictor.py
+    ├── feature_engineering.py
+    ├── model_training.py
+    ├── risk_assessment.py
+    └── evaluation.py
 ```
+
+## 🎨 User Interface and Design
+
+The application uses Streamlit with custom CSS styling to provide a consistent dashboard experience.
+
+Design elements include:
+
+- Custom dashboard components and metric cards.
+- Consistent typography, spacing, and visual hierarchy.
+- Sentiment indicators for feedback interpretation.
+- Interactive Plotly visualizations.
+- Department-wise analytical summaries.
+- Separate HR and CEO dashboard experiences.
+- Responsive navigation through Streamlit's multipage structure.
 
 ---
 
-## 🚀 Setup & Installation
+## 📊 Dataset
 
-Follow these steps to set up and run the application locally:
+The attrition classification component uses the **IBM HR Analytics Employee Attrition and Performance** dataset.
 
-### 1. Initialize Python Environment
-If you don't have a virtual environment set up, create one:
-```powershell
-# Create virtual environment
-python -m venv venv
+Dataset characteristics:
+- 1,470 employee records.
+- 35 original attributes.
+- Binary attrition target.
+- 1,233 records labelled as No Attrition.
+- 237 records labelled as Attrition.
 
-# Activate virtual environment
-# Windows (PowerShell):
-.\venv\Scripts\Activate.ps1
-# Windows (cmd):
-.\venv\Scripts\activate.bat
-# macOS/Linux:
-source venv/bin/activate
-```
+The dataset is used for historical model development and evaluation. It is not a live employee database.
 
-### 2. Install Dependencies
-Install the required packages listed in `requirements.txt`:
-```powershell
-pip install -r requirements.txt
-```
-
-### 3. Launch the Application
-Run the Streamlit server from the project root:
-```powershell
-streamlit run app.py
-```
-This will launch the app in your default web browser (usually at `http://localhost:8501`).
+Employee feedback submissions are maintained separately and are used for sentiment analysis.
 
 ---
 
-## 🎨 Design System
+## 🔍 Explainable AI
 
-The app utilizes a custom styling sheet (`assets/custom.css`) to enforce premium web designs over the default Streamlit theme:
-- **Glassmorphism Containers** (`.glass-card`): Translucent borders, backdrop filters, and hover offsets.
-- **Visual Alert Channels**: Linear-gradient left borders mapping metrics directly to organization status states (`success` green, `warning` amber, `danger` red).
-- **Badge Indicators**: Risk & Sentiment tags styled using custom paddings and borders for tables and feeds.
+SHAP is incorporated to improve the interpretability of the historical attrition classification model.
+
+It helps examine:
+- Features contributing to model predictions.
+- Overall feature importance.
+- Individual prediction explanations.
+- Relationships between input attributes and model outputs.
+
+SHAP explanations represent model contributions and should not be interpreted as proof of causal relationships.
+
+---
+
+## 🔐 Privacy and Security
+
+The application incorporates basic privacy and access-control measures:
+
+- Anonymous feedback submission.
+- Password-hash-based credential verification.
+- Role-based access restrictions.
+- Separate HR and CEO dashboard views.
+- Aggregated information for executive-level reporting.
+
+The current implementation is a research prototype. Production deployment would require additional security measures, database access controls, secure session management, audit logging, and privacy validation.
 
 ---
 
-## Result
+## 🛠️ Technology Stack
 
-<img width="1907" height="978" alt="Screenshot 2026-09-26 143639" src="https://github.com/user-attachments/assets/d4dd9a8f-d9bf-441e-8a77-f4dd0526510a" />
-
-<img width="1903" height="1022" alt="Screenshot 2026-09-26 143805" src="https://github.com/user-attachments/assets/6ba99baf-b393-4bdb-b452-55dd2fdefd43" />
-
-<img width="1905" height="1008" alt="Screenshot 2026-09-26 143842" src="https://github.com/user-attachments/assets/81056b71-f0d2-4570-8b1c-b9791df5dcee" />
-
-<img width="1903" height="907" alt="Screenshot 2026-09-26 143904" src="https://github.com/user-attachments/assets/32d66823-e33c-4cad-85cd-fd740c236557" />
-
-<img width="1877" height="952" alt="Screenshot 2026-09-26 143929" src="https://github.com/user-attachments/assets/fc648eaf-4e09-4e21-a20a-0194784eb979" />
+- **Programming Language:** Python
+- **Frontend and Application Framework:** Streamlit
+- **Data Processing:** Pandas, NumPy
+- **Machine Learning:** Scikit-learn
+- **Data Visualization:** Plotly, Matplotlib
+- **Explainable AI:** SHAP
+- **Text Analytics:** Lexicon-based sentiment analysis
+- **Data Storage:** CSV-based storage
+- **Development Environment:** VS Code / WSL Ubuntu
 
 ---
+
+## 🎯 Project Objective
+
+The primary objective is to develop an integrated workforce analytics platform that helps organizations understand employee feedback and examine historical attrition patterns through machine learning.
+
+By combining sentiment analysis, predictive modelling, explainability, and role-based dashboards, the system demonstrates how different analytical techniques can support more informed HR decision-making.
+
+---
+
+## Output
+
+<img width="1902" height="1031" alt="Screenshot 2026-12-18 214327" src="https://github.com/user-attachments/assets/eba7d984-6e6f-4960-b4b5-770007085c9d" />
+
+<img width="1911" height="1037" alt="Screenshot 2026-12-18 214352" src="https://github.com/user-attachments/assets/78d43344-40d6-45a9-bdad-767e8826a206" />
+
+<img width="1917" height="1026" alt="Screenshot 2026-12-18 214409" src="https://github.com/user-attachments/assets/a5adf151-0a54-4f47-938d-fd46a0e86903" />
+
+<img width="1906" height="780" alt="Screenshot 2026-12-18 214549" src="https://github.com/user-attachments/assets/b06cc00a-296b-4e87-ba3a-9f7ef1698169" />
+
+<img width="1916" height="1028" alt="Screenshot 2026-12-18 214602" src="https://github.com/user-attachments/assets/352667ae-f0ef-4043-8d44-4644db0833c7" />
+
+---
+
+## 🔮 Future Enhancements
+
+- Multilingual employee feedback sentiment analysis.
+- Context-aware NLP models for improved text interpretation.
+- Secure relational database integration.
+- Temporal attrition analysis using longitudinal HR records.
+- Enhanced model calibration and fairness evaluation.
+- Advanced privacy and audit mechanisms.
+- Research into validated integration of sentiment features with attrition prediction.
+
+---
+
+## 👩‍💻 Author
+
+**K. Swetha Sree**
+
+Department of Computer Science and Engineering (Data Science)  
+Malla Reddy Engineering College for Women  
+Hyderabad, Telangana, India.
+
+---
+
+**Project Category:** Artificial Intelligence | Machine Learning | Natural Language Processing | Human Resource Analytics
