@@ -1,0 +1,8 @@
+              precision    recall  f1-score   support
+
+No Attrition       0.92      0.79      0.85       247
+   Attrition       0.37      0.66      0.47        47
+
+    accuracy                           0.77       294
+   macro avg       0.65      0.72      0.66       294
+weighted avg       0.84      0.77      0.79       294
